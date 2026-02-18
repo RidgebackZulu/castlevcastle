@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle v Castle</title>
+    <meta name="description" content="A 2D artillery game - destroy the enemy castle!">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD Overlay -->
+        <div id="hud">
+            <div class="castle-health left">
+                <span class="label">Your Castle</span>
+                <div class="health-bar">
+                    <div class="health-fill" id="player-health"></div>
+                </div>
+            </div>
+            <div class="turn-indicator" id="turn-indicator">Your Turn</div>
+            <div class="castle-health right">
+                <span class="label">Enemy Castle</span>
+                <div class="health-bar enemy">
+                    <div class="health-fill" id="enemy-health"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Controls Display -->
+        <div id="controls-display">
+            <div class="control-group">
+                <span class="control-label">Angle</span>
+                <span class="control-value" id="angle-value">45°</span>
+            </div>
+            <div class="control-group">
+                <span class="control-label">Power</span>
+                <div class="power-bar">
+                    <div class="power-fill" id="power-fill"></div>
+                </div>
+                <span class="control-value" id="power-value">50%</span>
+            </div>
+            <button id="fire-btn" class="fire-button">FIRE</button>
+        </div>
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay">
+            <div class="overlay-content">
+                <h1>Castle v Castle</h1>
+                <p>Destroy the enemy castle before they destroy yours!</p>
+                <div class="difficulty-select">
+                    <h3>Select AI Difficulty</h3>
+                    <button class="diff-btn" data-difficulty="easy">Easy</button>
+                    <button class="diff-btn" data-difficulty="medium">Medium</button>
+                    <button class="diff-btn" data-difficulty="hard">Hard</button>
+                </div>
+                <div class="instructions">
+                    <p><strong>Controls:</strong></p>
+                    <p>↑/↓ - Adjust Angle</p>
+                    <p>←/→ - Adjust Power</p>
+                    <p>Space - Fire</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="overlay hidden">
+            <div class="overlay-content">
+                <h1 id="game-over-title">Victory!</h1>
+                <p id="game-over-message">You destroyed the enemy castle!</p>
+                <button id="restart-btn" class="restart-button">Play Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
